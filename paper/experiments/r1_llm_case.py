@@ -2,7 +2,7 @@
 
 The E3 office (DOE small office, Tucson, 15-min steps) is supervised hourly by
 LLMSupervisor with a real LLM instead of the stand-in: Mistral-7B-Instruct
-v0.1 (4-bit-class Q5_0 GGUF quantisation) served on the same laptop by LM
+v0.1 (Q5_0 GGUF, 5-bit quantisation) served on the same laptop by LM
 Studio through its OpenAI-compatible endpoint (http://localhost:1234/v1). No
 data leaves the machine and no API key is used. Sampling temperature 0.7.
 
@@ -85,7 +85,7 @@ def kpis(res):
 def main():
     WORK.mkdir(parents=True, exist_ok=True)
     mid = model_id()
-    print("model:", mid, flush=True)
+    print("model:", mid.replace("\\", "/").split("/")[-1], flush=True)
     rows, runs = [], {}
 
     for tag in ("live_1", "live_2"):
@@ -123,7 +123,8 @@ def main():
 
     d = (runs["live_1"].df["ai.clg_sp"] - runs["live_2"].df["ai.clg_sp"]).abs().iloc[::4]
     reasons = runs["live_1"].df["ai.reason"].iloc[::4].tolist()
-    summary = {"model": mid, "server": "LM Studio 0.2.12 (local, CPU)", "temperature": 0.7,
+    # the server reports the model as a local file path; keep only the file name (no user paths in results)
+    summary = {"model": mid.replace("\\", "/").split("/")[-1], "server": "LM Studio 0.2.12 (local, CPU)", "temperature": 0.7,
                "decisions_per_run": int(len(d)), "runs": rows,
                "decisions_differing_live_1_vs_live_2": int((d > 1e-9).sum()),
                "max_setpoint_difference_live_1_vs_live_2": float(d.max()),
