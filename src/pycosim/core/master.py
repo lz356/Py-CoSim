@@ -58,14 +58,16 @@ _GLOB = set("*?[")
 
 
 class _AsyncState:
-    __slots__ = ("delay_steps", "deadline", "policy", "pool", "pending", "late", "delivered")
+    __slots__ = ("delay_steps", "deadline", "policy", "pool", "pending", "late", "delivered", "blocking")
 
-    def __init__(self, delay_steps: int, deadline: Optional[float], policy: str):
+    def __init__(self, delay_steps: int, deadline: Optional[float], policy: str, blocking: bool = False):
         self.delay_steps = delay_steps
         self.deadline = deadline
         self.policy = policy
+        self.blocking = blocking  # wait for every call at once (matched reference without overlap)
         self.pool: Optional[cf.ThreadPoolExecutor] = None
-        self.pending: Deque[Tuple[int, cf.Future, float, int]] = deque()
+        # (due step, future, submitted at, origin step, wall-clock seconds the call took if waited for)
+        self.pending: Deque[Tuple[int, cf.Future, float, int, Optional[float]]] = deque()
         self.late = 0
         self.delivered = 0
 
@@ -558,6 +560,7 @@ class CoSimulation:
                 except Exception as exc:
                     raise ComponentError(comp.name, "ready", None, exc) from exc
                 self._timing[comp.name][1] += time.perf_counter() - t0
+            self._sync_port_metadata()
             self.status = "running"
             self._setup_time = time.perf_counter() - self._wall_start
             for obs in self._observers:
@@ -569,6 +572,30 @@ class CoSimulation:
             self.status = "failed"
             self._write_error_report(exc)
             raise
+
+    def _sync_port_metadata(self) -> None:
+        """Copy time meanings that components learned during start-up to the bus.
+
+        Some components only know the time meaning of an output once their
+        tool has started; EnergyPlus, for instance, reads whether a variable is
+        an average or a sum from its variable dictionary in ``ready()``. No
+        message has been published yet, so the signals can still be retyped.
+        """
+        reorder = False
+        for comp in self.components:
+            refs = self._out_refs[comp.name]
+            for port in comp.output_ports.values():
+                ref = refs.get(port.name)
+                if ref is None:
+                    continue
+                sig = self.bus.signals[ref]
+                interval = port.interval or "past"
+                if sig.kind != port.kind or sig.interval != interval:
+                    sig.kind, sig.interval = port.kind, interval
+                    reorder = reorder or comp.direct_feedthrough
+                self.bus.units[ref] = port.unit
+        if reorder:
+            self._order = build_execution_order(self.components, self._connections, self._needs_now)
 
     def _setup_async(self, comps: Sequence[Component]) -> None:
         self._async = {}
@@ -587,7 +614,8 @@ class CoSimulation:
                 raise ConfigurationError(
                     f"{comp.name}: decision delay {delay_s:g}s must be a positive multiple of the master step "
                     f"{self.dt:g}s")
-            self._async[comp.name] = _AsyncState(steps, comp.deadline, comp.on_deadline)
+            self._async[comp.name] = _AsyncState(steps, comp.deadline, comp.on_deadline,
+                                                 bool(getattr(comp, "async_blocking", False)))
 
     # ================================================================ stepping
     def _gather(self, comp: Component, k: Optional[int] = None) -> Inputs:
@@ -659,7 +687,14 @@ class CoSimulation:
         refs = self._out_refs[comp.name]
         publish = self.bus.publish
         checks = self._validators.get(comp.name)
+        items = []
         for port, value in values.items():
+            # several messages on one port in one step, e.g. a late reading for an earlier interval and the current one
+            if isinstance(value, (list, tuple)) and value and all(isinstance(m, Message) for m in value):
+                items.extend((port, m) for m in value)
+            else:
+                items.append((port, value))
+        for port, value in items:
             start = end = None
             quality = 0
             msg_origin = origin
@@ -709,8 +744,13 @@ class CoSimulation:
         state = self._async[comp.name]
         if state.pool is None:
             state.pool = cf.ThreadPoolExecutor(max_workers=1, thread_name_prefix=f"pycosim-{comp.name}")
+        submitted = time.perf_counter()
         future = state.pool.submit(self._async_call, comp, t, k, inputs)
-        state.pending.append((k + state.delay_steps, future, time.perf_counter(), k))
+        took = None
+        if state.blocking:  # matched reference: same decision delay, but no overlap with anything else
+            cf.wait([future])
+            took = time.perf_counter() - submitted
+        state.pending.append((k + state.delay_steps, future, submitted, k, took))
 
     def _deliver(self, k: int) -> None:
         """Publish the answers of asynchronous components that are due at step ``k``."""
@@ -718,11 +758,13 @@ class CoSimulation:
         for name, state in self._async.items():
             comp = self._components[name]
             while state.pending and state.pending[0][0] <= k:
-                _due, future, submitted, k_in = state.pending.popleft()
+                _due, future, submitted, k_in, took = state.pending.popleft()
                 timeout = None
                 if state.deadline is not None:
                     timeout = max(0.0, state.deadline - (time.perf_counter() - submitted))
                 try:
+                    if took is not None and state.deadline is not None and took > state.deadline:
+                        raise cf.TimeoutError()  # a waited-for call that took too long counts as late as well
                     result = future.result(timeout=timeout)
                 except (cf.TimeoutError, cf.CancelledError) as exc:
                     state.late += 1

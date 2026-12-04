@@ -399,6 +399,21 @@ class Signal:
             hi = b if b < w1 else w1
             if hi > lo:
                 pieces.append((lo, hi, rate, j))
+        if prev_rate is None:
+            # the scan above starts at the last message beginning at or before w0; when that message is not yet
+            # published (upto), look further back for the latest published message that ended by w0
+            q = min(pos, n - 1)
+            while q >= 0:
+                j = idx[q]
+                if (upto is None or j <= upto) and fv[j] is not None:
+                    a = starts[q]
+                    b = bs[j] if bs[j] is not None else a + step
+                    if b <= w0:
+                        prev_rate = fv[j] / (b - a) if (amount and b > a) else fv[j]
+                        break
+                q -= 1
+        if len(pieces) > 1 and _overlapping(pieces):
+            pieces = _latest_wins(pieces)
         if not pieces:
             if prev_rate is None:
                 init = _num(self.initial)
@@ -425,6 +440,39 @@ class Signal:
         if amount:
             return area, covered / width, used
         return area / width, covered / width, used
+
+
+def _overlapping(pieces: List[Tuple[float, float, float, int]]) -> bool:
+    """Do any two interval pieces (sorted by start) overlap?"""
+    reach = pieces[0][1]
+    for lo, hi, _rate, _j in pieces[1:]:
+        if lo < reach:
+            return True
+        reach = max(reach, hi)
+    return False
+
+
+def _latest_wins(pieces: List[Tuple[float, float, float, int]]) -> List[Tuple[float, float, float, int]]:
+    """Resolve overlapping interval messages: where they overlap, the one published last wins.
+
+    A later message about the same time (a corrected meter reading, a newer
+    forecast) supersedes an earlier one, as for hold signals; the superseded
+    message stays in the record.
+    """
+    cuts = sorted({x for lo, hi, _r, _j in pieces for x in (lo, hi)})
+    out: List[Tuple[float, float, float, int]] = []
+    for a, b in zip(cuts, cuts[1:]):
+        best: Optional[Tuple[float, int]] = None
+        for lo, hi, rate, j in pieces:
+            if lo <= a and hi >= b and (best is None or j > best[1]):
+                best = (rate, j)
+        if best is None:
+            continue
+        if out and out[-1][3] == best[1] and out[-1][1] == a:
+            out[-1] = (out[-1][0], b, best[0], best[1])
+        else:
+            out.append((a, b, best[0], best[1]))
+    return out
 
 
 MISSING = _MISSING

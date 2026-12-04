@@ -1,0 +1,120 @@
+{
+  "open_loop": {
+    "independent": {
+      "values_pct": [
+        7.489808155819455,
+        8.332906267626294,
+        8.609733666229214,
+        8.525018965890974,
+        8.638146068291741
+      ],
+      "mean_pct": 8.319122624771534,
+      "std_pct": 0.47869001332871913,
+      "range_pp": 1.148337912472286
+    },
+    "replay": {
+      "values_pct": [
+        8.643304734586799,
+        8.598224902520869,
+        8.577395070064508,
+        8.605762794543736,
+        8.582017442657698
+      ],
+      "mean_pct": 8.601340988874721,
+      "std_pct": 0.026158291132038297,
+      "range_pp": 0.06590966452229097
+    },
+    "paired": {
+      "values_pct": [
+        8.643304734586799,
+        8.598224902520869,
+        8.577395070064508,
+        8.605762794543736,
+        8.582017442657698
+      ],
+      "mean_pct": 8.601340988874721,
+      "std_pct": 0.026158291132038297,
+      "range_pp": 0.06590966452229097
+    },
+    "paired_decisions_differing_from_base": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "hourly_decisions_per_run": 168
+  },
+  "feedback": {
+    "independent": {
+      "values_pct": [
+        8.28812289160087,
+        8.043788667286433,
+        8.609853767226273,
+        7.804406711818834,
+        8.465327160382852
+      ],
+      "mean_pct": 8.242299839663053,
+      "std_pct": 0.3233009064768571,
+      "range_pp": 0.8054470554074387
+    },
+    "replay": {
+      "values_pct": [
+        8.668005171353876,
+        8.704990609782815,
+        8.694604590491572,
+        8.720804458069054,
+        8.680992287856416
+      ],
+      "mean_pct": 8.693879423510745,
+      "std_pct": 0.02052131211411186,
+      "range_pp": 0.052799286715178084
+    },
+    "paired": {
+      "values_pct": [
+        8.339356758859873,
+        8.361562780181886,
+        8.286070816617631,
+        8.308343266776564,
+        8.339060248671636
+      ],
+      "mean_pct": 8.326878774221518,
+      "std_pct": 0.02964761006352519,
+      "range_pp": 0.07549196356425547
+    },
+    "paired_decisions_differing_from_base": [
+      13,
+      16,
+      16,
+      14,
+      9
+    ],
+    "hourly_decisions_per_run": 168
+  },
+  "replay_check": {
+    "series_compared": 19,
+    "series": [
+      "ai.clg_sp",
+      "ai.latency",
+      "ai.valid",
+      "grid.E_export",
+      "grid.E_import",
+      "grid.P_export",
+      "grid.P_import",
+      "grid.cost",
+      "grid.peak",
+      "office.P_facility",
+      "office.P_hvac",
+      "office.T_core_zn",
+      "office.T_out",
+      "office.T_perimeter_zn_1",
+      "office.T_perimeter_zn_2",
+      "office.T_perimeter_zn_3",
+      "office.T_perimeter_zn_4",
+      "tariff.is_peak",
+      "tariff.price"
+    ],
+    "max_abs_diff_any_series": 0.0,
+    "steps": 672
+  }
+}

@@ -1,0 +1,134 @@
+{'week': 'July', 'port': 'clg_notmet', 'variable': 'Zone Cooling Setpoint Not Met Time', 'rule': 'metadata', 'kind_A': 'amount', 'kind_B': 'amount', 'unit': 'hr', 'hours': 167, 'native_total_or_mean': 2.5, 'max_abs_diff_A': 0.0, 'max_abs_diff_B': 0.0, 'native_A_vs_B_max_abs_diff': 0.0, 'sum_A': 2.5, 'sum_B': 2.5, 'sum_native': 2.5, 'max_native': 0.5}
+{'week': 'July', 'port': 'htg_notmet', 'variable': 'Zone Heating Setpoint Not Met Time', 'rule': 'metadata', 'kind_A': 'amount', 'kind_B': 'amount', 'unit': 'hr', 'hours': 167, 'native_total_or_mean': 0.0, 'max_abs_diff_A': 0.0, 'max_abs_diff_B': 0.0, 'native_A_vs_B_max_abs_diff': 0.0, 'sum_A': 0.0, 'sum_B': 0.0, 'sum_native': 0.0, 'max_native': 0.0}
+{'week': 'July', 'port': 'q_sens_clg', 'variable': 'Zone Air System Sensible Cooling Energy', 'rule': 'metadata', 'kind_A': 'amount', 'kind_B': 'amount', 'unit': 'J', 'hours': 167, 'native_total_or_mean': 1017625497.4455649, 'max_abs_diff_A': 0.0, 'max_abs_diff_B': 1.862645149230957e-09, 'native_A_vs_B_max_abs_diff': 0.0, 'sum_A': 1017625497.4455649, 'sum_B': 1017625497.4455649, 'sum_native': 1017625497.4455649, 'max_native': 17645772.34789695}
+{'week': 'July', 'port': 'T_zone', 'variable': 'Zone Mean Air Temperature', 'rule': 'metadata', 'kind_A': 'average', 'kind_B': 'average', 'unit': 'C', 'hours': 167, 'native_total_or_mean': 24.9697763266536, 'max_abs_diff_A': 0.0, 'max_abs_diff_B': 7.105427357601002e-15, 'native_A_vs_B_max_abs_diff': 0.0, 'sum_A': 4169.952646551152, 'sum_B': 4169.952646551152, 'sum_native': 4169.952646551152, 'max_native': 26.714004362081493}
+{'week': 'July', 'port': 'P_lights', 'variable': 'Zone Lights Electricity Rate', 'rule': 'metadata', 'kind_A': 'average', 'kind_B': 'average', 'unit': 'W', 'hours': 167, 'native_total_or_mean': 412.6332748502995, 'max_abs_diff_A': 0.0, 'max_abs_diff_B': 0.0, 'native_A_vs_B_max_abs_diff': 0.0, 'sum_A': 68909.75690000001, 'sum_B': 68909.75690000001, 'sum_native': 68909.75690000001, 'max_native': 1098.6498000000001}
+{'week': 'July', 'port': 'clg_notmet_old', 'variable': 'Zone Cooling Setpoint Not Met Time', 'rule': 'old name rule', 'kind_A': 'average', 'kind_B': 'average', 'unit': 'hr', 'hours': 167, 'native_total_or_mean': 2.5, 'max_abs_diff_A': 0.375, 'max_abs_diff_B': 0.375, 'native_A_vs_B_max_abs_diff': 0.0, 'sum_A': 0.625, 'sum_B': 0.625, 'sum_native': 2.5, 'max_native': 0.5}
+{'week': 'July', 'port': 'htg_notmet_old', 'variable': 'Zone Heating Setpoint Not Met Time', 'rule': 'old name rule', 'kind_A': 'average', 'kind_B': 'average', 'unit': 'hr', 'hours': 167, 'native_total_or_mean': 0.0, 'max_abs_diff_A': 0.0, 'max_abs_diff_B': 0.0, 'native_A_vs_B_max_abs_diff': 0.0, 'sum_A': 0.0, 'sum_B': 0.0, 'sum_native': 0.0, 'max_native': 0.0}
+{'week': 'January', 'port': 'clg_notmet', 'variable': 'Zone Cooling Setpoint Not Met Time', 'rule': 'metadata', 'kind_A': 'amount', 'kind_B': 'amount', 'unit': 'hr', 'hours': 167, 'native_total_or_mean': 0.0, 'max_abs_diff_A': 0.0, 'max_abs_diff_B': 0.0, 'native_A_vs_B_max_abs_diff': 0.0, 'sum_A': 0.0, 'sum_B': 0.0, 'sum_native': 0.0, 'max_native': 0.0}
+{'week': 'January', 'port': 'htg_notmet', 'variable': 'Zone Heating Setpoint Not Met Time', 'rule': 'metadata', 'kind_A': 'amount', 'kind_B': 'amount', 'unit': 'hr', 'hours': 167, 'native_total_or_mean': 0.0, 'max_abs_diff_A': 0.0, 'max_abs_diff_B': 0.0, 'native_A_vs_B_max_abs_diff': 0.0, 'sum_A': 0.0, 'sum_B': 0.0, 'sum_native': 0.0, 'max_native': 0.0}
+{'week': 'January', 'port': 'q_sens_clg', 'variable': 'Zone Air System Sensible Cooling Energy', 'rule': 'metadata', 'kind_A': 'amount', 'kind_B': 'amount', 'unit': 'J', 'hours': 167, 'native_total_or_mean': 133167963.27947327, 'max_abs_diff_A': 0.0, 'max_abs_diff_B': 2.3283064365386963e-10, 'native_A_vs_B_max_abs_diff': 0.0, 'sum_A': 133167963.27947327, 'sum_B': 133167963.27947327, 'sum_native': 133167963.27947327, 'max_native': 6926950.841354282}
+{'week': 'January', 'port': 'T_zone', 'variable': 'Zone Mean Air Temperature', 'rule': 'metadata', 'kind_A': 'average', 'kind_B': 'average', 'unit': 'C', 'hours': 167, 'native_total_or_mean': 22.57614160484504, 'max_abs_diff_A': 0.0, 'max_abs_diff_B': 7.105427357601002e-15, 'native_A_vs_B_max_abs_diff': 0.0, 'sum_A': 3770.2156480091217, 'sum_B': 3770.2156480091217, 'sum_native': 3770.2156480091217, 'max_native': 25.783054386222798}
+{'week': 'January', 'port': 'P_lights', 'variable': 'Zone Lights Electricity Rate', 'rule': 'metadata', 'kind_A': 'average', 'kind_B': 'average', 'unit': 'W', 'hours': 167, 'native_total_or_mean': 344.6529479041917, 'max_abs_diff_A': 0.0, 'max_abs_diff_B': 0.0, 'native_A_vs_B_max_abs_diff': 0.0, 'sum_A': 57557.042300000016, 'sum_B': 57557.042300000016, 'sum_native': 57557.042300000016, 'max_native': 1098.6498000000001}
+{'week': 'January', 'port': 'clg_notmet_old', 'variable': 'Zone Cooling Setpoint Not Met Time', 'rule': 'old name rule', 'kind_A': 'average', 'kind_B': 'average', 'unit': 'hr', 'hours': 167, 'native_total_or_mean': 0.0, 'max_abs_diff_A': 0.0, 'max_abs_diff_B': 0.0, 'native_A_vs_B_max_abs_diff': 0.0, 'sum_A': 0.0, 'sum_B': 0.0, 'sum_native': 0.0, 'max_native': 0.0}
+{'week': 'January', 'port': 'htg_notmet_old', 'variable': 'Zone Heating Setpoint Not Met Time', 'rule': 'old name rule', 'kind_A': 'average', 'kind_B': 'average', 'unit': 'hr', 'hours': 167, 'native_total_or_mean': 0.0, 'max_abs_diff_A': 0.0, 'max_abs_diff_B': 0.0, 'native_A_vs_B_max_abs_diff': 0.0, 'sum_A': 0.0, 'sum_B': 0.0, 'sum_native': 0.0, 'max_native': 0.0}
+{
+  "energyplus_report_types": {
+    "clg_notmet": {
+      "report": "Sum",
+      "unit": "hr",
+      "level": "Zone"
+    },
+    "htg_notmet": {
+      "report": "Sum",
+      "unit": "hr",
+      "level": "Zone"
+    },
+    "q_sens_clg": {
+      "report": "Sum",
+      "unit": "J",
+      "level": "HVAC"
+    },
+    "T_zone": {
+      "report": "Average",
+      "unit": "C",
+      "level": "Zone"
+    },
+    "P_lights": {
+      "report": "Average",
+      "unit": "W",
+      "level": "Zone"
+    },
+    "clg_notmet_old": {
+      "report": "Sum",
+      "unit": "hr",
+      "level": "Zone"
+    },
+    "htg_notmet_old": {
+      "report": "Sum",
+      "unit": "hr",
+      "level": "Zone"
+    }
+  },
+  "metadata_max_abs_diff_vs_native_hourly": 1.862645149230957e-09,
+  "old_rule_rows": [
+    {
+      "week": "July",
+      "port": "clg_notmet_old",
+      "variable": "Zone Cooling Setpoint Not Met Time",
+      "rule": "old name rule",
+      "kind_A": "average",
+      "kind_B": "average",
+      "unit": "hr",
+      "hours": 167,
+      "native_total_or_mean": 2.5,
+      "max_abs_diff_A": 0.375,
+      "max_abs_diff_B": 0.375,
+      "native_A_vs_B_max_abs_diff": 0.0,
+      "sum_A": 0.625,
+      "sum_B": 0.625,
+      "sum_native": 2.5,
+      "max_native": 0.5
+    },
+    {
+      "week": "July",
+      "port": "htg_notmet_old",
+      "variable": "Zone Heating Setpoint Not Met Time",
+      "rule": "old name rule",
+      "kind_A": "average",
+      "kind_B": "average",
+      "unit": "hr",
+      "hours": 167,
+      "native_total_or_mean": 0.0,
+      "max_abs_diff_A": 0.0,
+      "max_abs_diff_B": 0.0,
+      "native_A_vs_B_max_abs_diff": 0.0,
+      "sum_A": 0.0,
+      "sum_B": 0.0,
+      "sum_native": 0.0,
+      "max_native": 0.0
+    },
+    {
+      "week": "January",
+      "port": "clg_notmet_old",
+      "variable": "Zone Cooling Setpoint Not Met Time",
+      "rule": "old name rule",
+      "kind_A": "average",
+      "kind_B": "average",
+      "unit": "hr",
+      "hours": 167,
+      "native_total_or_mean": 0.0,
+      "max_abs_diff_A": 0.0,
+      "max_abs_diff_B": 0.0,
+      "native_A_vs_B_max_abs_diff": 0.0,
+      "sum_A": 0.0,
+      "sum_B": 0.0,
+      "sum_native": 0.0,
+      "max_native": 0.0
+    },
+    {
+      "week": "January",
+      "port": "htg_notmet_old",
+      "variable": "Zone Heating Setpoint Not Met Time",
+      "rule": "old name rule",
+      "kind_A": "average",
+      "kind_B": "average",
+      "unit": "hr",
+      "hours": 167,
+      "native_total_or_mean": 0.0,
+      "max_abs_diff_A": 0.0,
+      "max_abs_diff_B": 0.0,
+      "native_A_vs_B_max_abs_diff": 0.0,
+      "sum_A": 0.0,
+      "sum_B": 0.0,
+      "sum_native": 0.0,
+      "max_native": 0.0
+    }
+  ],
+  "notmet_hours_native": {
+    "July/clg_notmet": 2.5,
+    "July/htg_notmet": 0.0,
+    "January/clg_notmet": 0.0,
+    "January/htg_notmet": 0.0
+  }
+}

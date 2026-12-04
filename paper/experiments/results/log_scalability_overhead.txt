@@ -1,0 +1,5 @@
+                        mean       std       min
+mode                                            
+EnergyPlus CLI      1.182488  0.047422  1.129770
+Py-CoSim (process)  1.996616  0.079561  1.932250
+Py-CoSim (thread)   1.552961  0.067602  1.504882

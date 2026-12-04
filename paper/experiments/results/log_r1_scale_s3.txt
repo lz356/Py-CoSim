@@ -1,0 +1,98 @@
+{'n_components': 11, 'wall_s_median': 0.03803610010072589, 'wall_s_min': 0.03740500006824732, 'wall_s_max': 0.076595300110057, 'us_per_component_step': 5.522081896156488, 'memory_increase_gb': 5.734400000000084e-05}
+{'n_components': 101, 'wall_s_median': 0.3288112999871373, 'wall_s_min': 0.32498489995487034, 'wall_s_max': 0.3365211000200361, 'us_per_component_step': 4.880823239329315, 'memory_increase_gb': 0.010551296000000002}
+{'n_components': 1001, 'wall_s_median': 7.2850125001277775, 'wall_s_min': 6.56845619995147, 'wall_s_max': 8.890283199958503, 'us_per_component_step': 10.838082890181886, 'memory_increase_gb': 0.111456256}
+{
+  "S3_hub": [
+    {
+      "n_components": 11,
+      "wall_s_median": 0.03803610010072589,
+      "wall_s_min": 0.03740500006824732,
+      "wall_s_max": 0.076595300110057,
+      "us_per_component_step": 5.522081896156488,
+      "memory_increase_gb": 5.734400000000084e-05
+    },
+    {
+      "n_components": 101,
+      "wall_s_median": 0.3288112999871373,
+      "wall_s_min": 0.32498489995487034,
+      "wall_s_max": 0.3365211000200361,
+      "us_per_component_step": 4.880823239329315,
+      "memory_increase_gb": 0.010551296000000002
+    },
+    {
+      "n_components": 1001,
+      "wall_s_median": 7.2850125001277775,
+      "wall_s_min": 6.56845619995147,
+      "wall_s_max": 8.890283199958503,
+      "us_per_component_step": 10.838082890181886,
+      "memory_increase_gb": 0.111456256
+    }
+  ],
+  "S1_large_office": {
+    "model": "ASHRAE901_OfficeLarge_STD2019_Denver (EnergyPlus 22.2 example file)",
+    "zones": 23,
+    "zone_names": [
+      "Basement",
+      "Core_bottom",
+      "Core_mid",
+      "Core_top",
+      "DataCenter_basement_ZN_6",
+      "DataCenter_bot_ZN_6",
+      "DataCenter_mid_ZN_6",
+      "DataCenter_top_ZN_6",
+      "GroundFloor_Plenum",
+      "MidFloor_Plenum",
+      "Perimeter_bot_ZN_1",
+      "Perimeter_bot_ZN_2",
+      "Perimeter_bot_ZN_3",
+      "Perimeter_bot_ZN_4",
+      "Perimeter_mid_ZN_1",
+      "Perimeter_mid_ZN_2",
+      "Perimeter_mid_ZN_3",
+      "Perimeter_mid_ZN_4",
+      "Perimeter_top_ZN_1",
+      "Perimeter_top_ZN_2",
+      "Perimeter_top_ZN_3",
+      "Perimeter_top_ZN_4",
+      "TopFloor_Plenum"
+    ],
+    "values_exchanged_per_step": 24,
+    "steps": 672,
+    "sql_series_compared": 24,
+    "sql_max_abs_diff": 0.0,
+    "published_vs_report_max_abs_diff": 0.0,
+    "cli_s": [
+      6.839804999995977,
+      5.620118800085038,
+      6.1702363002114
+    ],
+    "pycosim_s": [
+      9.032069300068542,
+      7.114820700138807,
+      9.742286899825558
+    ],
+    "cli_s_median": 6.1702363002114,
+    "pycosim_s_median": 9.032069300068542,
+    "overhead_pct": 46.38125447090402
+  },
+  "S2_district": [
+    {
+      "n_buildings": 16,
+      "wall_s": 14.325897099915892,
+      "peak_memory_gb": 4.183523328,
+      "worker_processes": 48,
+      "steps": 672,
+      "s_per_building_week": 0.8953685687447432
+    },
+    {
+      "n_buildings": 24,
+      "skipped": true,
+      "reason": "needs about 8.7 GB, 3.6 GB free"
+    },
+    {
+      "n_buildings": 32,
+      "skipped": true,
+      "reason": "needs about 11.1 GB, 3.6 GB free"
+    }
+  ]
+}

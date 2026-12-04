@@ -1,0 +1,62 @@
+{
+  "hub_us_per_component_step": {
+    "latest": {
+      "median": 8.859731206573102,
+      "min": 5.430547954453358,
+      "max": 9.434492123079517
+    },
+    "aligned": {
+      "median": 10.481227887279548,
+      "min": 6.314933663550733,
+      "max": 11.281449696336882
+    },
+    "aligned+quality": {
+      "median": 11.797507601196019,
+      "min": 10.901091071648853,
+      "max": 13.370858901141714
+    },
+    "aligned+quality+record": {
+      "median": 18.56835890012279,
+      "min": 17.65247097809327,
+      "max": 25.766833195029854
+    },
+    "aligned+quality+record+trace": {
+      "median": 19.74702459945863,
+      "min": 18.545174820957662,
+      "max": 20.217509673714776
+    }
+  },
+  "hub_increment_us": {
+    "aligned": 1.6214966807064464,
+    "aligned+quality": 1.3162797139164706,
+    "aligned+quality+record": 6.77085129892677,
+    "aligned+quality+record+trace": 1.1786656993358413
+  },
+  "energyplus_week_s": {
+    "all_off": {
+      "median": 2.0217548001091927,
+      "min": 1.9737082000356168,
+      "max": 2.0536567999515682,
+      "mean": 2.018073199968785,
+      "std": 0.02863363716134895
+    },
+    "all_on": {
+      "median": 2.108819300075993,
+      "min": 2.0766315998043865,
+      "max": 2.418046500068158,
+      "mean": 2.1636053199414165,
+      "std": 0.14385166199616625
+    }
+  },
+  "energyplus_week_increase_pct": 4.306382750375959,
+  "repeats_hub": 5,
+  "repeats_energyplus": 5,
+  "machine": {
+    "cpu": "11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz",
+    "physical_cores": 4,
+    "logical_cores": 8,
+    "memory_gb": 16,
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  }
+}

@@ -52,3 +52,9 @@ Liang's Working Folder/
 
 # Compliance-check working files (regenerable; the reports are kept)
 paper/manuscript/checks/*/work/
+
+# Revision files for the journal (contain confidential reviewer comments; kept local)
+R1/
+
+# R1 experiment run folders (raw EnergyPlus output)
+paper/experiments/results/r1_*/

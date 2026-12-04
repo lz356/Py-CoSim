@@ -109,17 +109,35 @@ def _guess_unit(variable: str) -> Optional[str]:
     return None
 
 
-def _sensor_kind(spec: Any, unit: Optional[str]) -> str:
-    """Time meaning of an EnergyPlus output variable read at the end of a zone time step.
-
-    EnergyPlus reports time-step values as averages over the step (energies as
-    sums), so the value published at ``t`` describes ``[t - h, t)``.
-    """
+def _declared_kind(spec: Any) -> Optional[str]:
+    """Time meaning the user declared for a sensor (``(variable, key, kind)`` or ``{"kind": ...}``), else None."""
     if isinstance(spec, Mapping) and spec.get("kind"):
         return str(spec["kind"])
     if isinstance(spec, (list, tuple)) and len(spec) == 3:
         return str(spec[2])
+    return None
+
+
+def _sensor_kind(spec: Any, unit: Optional[str]) -> str:
+    """Provisional time meaning of an EnergyPlus output variable read at the end of a zone time step.
+
+    A declared kind wins. Otherwise this is only a placeholder until EnergyPlus
+    has started: the worker then reads the variable's report type (``Average``
+    or ``Sum``) from EnergyPlus' variable dictionary (``eplusout.rdd``), and
+    :meth:`EnergyPlusComponent.ready` replaces the placeholder. The value
+    published at ``t`` describes ``[t - h, t)``.
+    """
+    declared = _declared_kind(spec)
+    if declared is not None:
+        return declared
     return "amount" if unit == "J" else "average"
+
+
+def _kind_from_report(report: Optional[str]) -> Optional[str]:
+    """EnergyPlus report type -> time meaning: ``Sum`` -> amount, ``Average`` -> average."""
+    if report is None:
+        return None
+    return "amount" if report.lower() == "sum" else "average"
 
 
 # ------------------------------------------------------------------- endpoints
@@ -448,6 +466,7 @@ class EnergyPlusComponent(Component):
         self.timeout = float(timeout)
         self.extra_args = list(extra_args or [])
         self._aggregate: Dict[str, str] = {}
+        self._declared_kinds = {k for k, v in (sensors or {}).items() if _declared_kind(v) is not None}
         for out_name, (var, _key) in self.sensors.items():
             unit = _guess_unit(var)
             kind = _sensor_kind((sensors or {})[out_name], unit)
@@ -581,6 +600,7 @@ class EnergyPlusComponent(Component):
             "mode": "cosim",
             "exchange_every": every,
             "aggregate": dict(self._aggregate),
+            "declared_kinds": sorted(self._declared_kinds),
         }
         self._t_start = time.perf_counter()
         executor = self.executor
@@ -606,6 +626,7 @@ class EnergyPlusComponent(Component):
         if kind == "ready":
             self.info = dict(msg[1])
             self.info["energyplus_version"] = self.install.version_str
+            self._apply_variable_types(self.info.get("variable_types"))
             return
         if kind == "error" and msg[1] == "handles":
             missing, available = msg[2], msg[3]
@@ -618,6 +639,38 @@ class EnergyPlusComponent(Component):
         if kind == "error":
             raise EnergyPlusRuntimeError(f"{self.name}: EnergyPlus worker error:\n{msg[-1]}\n{self._err_tail()}")
         raise EnergyPlusRuntimeError(f"{self.name}: unexpected start-up message {kind!r}")
+
+    def _apply_variable_types(self, types: Optional[Mapping[str, Mapping[str, Optional[str]]]]) -> None:
+        """Type the sensors from EnergyPlus' own metadata (report type ``Average``/``Sum`` and unit).
+
+        A kind declared by the user always wins. A sensor without a declared
+        kind that is missing from EnergyPlus' variable dictionary stops the
+        run with a request to declare it, instead of guessing from its name.
+        """
+        if types is None:  # worker without metadata support: keep the provisional typing
+            return
+        unknown = []
+        for name, meta in types.items():
+            if name not in self.output_ports:
+                continue
+            unit = meta.get("unit")
+            if name in self._declared_kinds:
+                if unit:
+                    self.set_port(name, unit=unit)
+                continue
+            kind = _kind_from_report(meta.get("report"))
+            if kind is None:
+                unknown.append(name)
+                continue
+            self.set_port(name, kind=kind, interval="past", unit=unit or self.output_ports[name].unit)
+            self._aggregate[name] = kind
+        self.info["sensor_kinds"] = {n: self.output_ports[n].kind for n in self.sensors}
+        if unknown:
+            specs = ", ".join(f"{n!r}: {self.sensors[n]}" for n in unknown)
+            raise ConfigurationError(
+                f"{self.name}: EnergyPlus' variable dictionary (eplusout.rdd) does not say whether these sensors "
+                f"report averages or sums: {specs}. Declare their time meaning explicitly, e.g. "
+                "sensors={'x': ('Variable Name', 'Key', 'average')} or ('...', '...', 'amount').")
 
     def output(self, t: datetime) -> Dict[str, float]:
         msg = self._endpoint.recv(self.timeout)

@@ -624,8 +624,15 @@ supervisors, remote forecasts, optimisation services, other people's APIs.
 * An asynchronous component always answers `delay` later. Do not make a fast, deterministic
   controller asynchronous — it would just react later.
 * With a `deadline`, *which* answers are late depends on the computer and the network, so the
-  results do too. Record the component (`record=[...]`) to be able to repeat such a run
-  exactly.
+  results do too. Results are independent of latency only as long as no deadline is missed.
+  Record the component (`record=[...]`) to be able to repeat such a run exactly.
+
+**Matched blocking reference.** `make_async(delay="15min", blocking=True)` keeps the same
+decision delay but makes the master wait for every call, one after the other. It simulates
+exactly the same system as the asynchronous version (identical results when no deadline is
+missed), so comparing the two isolates the wall-clock gain of overlapping the calls. With
+`blocking=True` and a `deadline`, a call that took longer than the deadline is handled as late,
+as in asynchronous mode.
 
 ## EnergyPlus internal sub-steps
 

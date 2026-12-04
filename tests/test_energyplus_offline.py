@@ -322,3 +322,117 @@ def test_find_energyplus_honours_environment_variable(tmp_path, monkeypatch):
     assert discovery.find_energyplus(require_api=False, version="99").root == root.resolve()
     with pytest.raises(discovery.EnergyPlusNotFoundError, match="version 0.1"):
         discovery.find_energyplus(require_api=False, version="0.1")
+
+
+# ------------------------------------------- time meaning from EnergyPlus metadata
+RDD_REGULAR = """Program Version,EnergyPlus, Version 22.2.0-c249759bad, YMD=2026.10.27 04:21,
+Var Type (reported time step),Var Report Type,Variable Name [Units]
+Zone,Average,Zone Mean Air Temperature [C]
+Zone,Sum,Zone Heating Setpoint Not Met Time [hr]
+HVAC,Sum,Zone Air System Sensible Cooling Energy [J]
+HVAC,Average,Zone Air System Sensible Cooling Rate [W]
+"""
+
+RDD_IDF = """! Program Version,EnergyPlus, Version 22.2.0
+Output:Variable,*,Zone Mean Air Temperature,hourly; !- Zone Average [C]
+Output:Variable,*,Zone Heating Setpoint Not Met Time,hourly; !- Zone Sum [hr]
+"""
+
+
+def test_parse_variable_dictionary_both_formats():
+    from pycosim.energyplus.session import parse_variable_dictionary
+
+    reg = parse_variable_dictionary(RDD_REGULAR)
+    assert reg["zone mean air temperature"] == ("Average", "C", "Zone")
+    assert reg["zone heating setpoint not met time"] == ("Sum", "hr", "Zone")
+    assert reg["zone air system sensible cooling energy"] == ("Sum", "J", "HVAC")
+    idf = parse_variable_dictionary(RDD_IDF)
+    assert idf["zone heating setpoint not met time"] == ("Sum", "hr", "Zone")
+    assert idf["zone mean air temperature"] == ("Average", "C", "Zone")
+
+
+def test_sensors_are_typed_from_energyplus_metadata(tmp_path):
+    """A summed duration (not met time, in hours) must be an amount, whatever its name says."""
+    ep = EnergyPlusComponent(
+        "office", tmp_path / "missing.idf", tmp_path / "missing.epw",
+        sensors={"T": ("Zone Mean Air Temperature", "Core_ZN"),
+                 "notmet": ("Zone Heating Setpoint Not Met Time", "Core_ZN"),
+                 "declared": ("Zone Heating Setpoint Not Met Time", "Core_ZN", "average")},
+        timestep=4,
+    )
+    # before EnergyPlus starts, the name gives no unit and the provisional kind is 'average'
+    assert ep.output_ports["notmet"].kind == "average"
+    ep.info = {}
+    ep._apply_variable_types({"T": {"report": "Average", "unit": "C"},
+                              "notmet": {"report": "Sum", "unit": "hr"},
+                              "declared": {"report": "Sum", "unit": "hr"}})
+    assert ep.output_ports["notmet"].kind == "amount" and ep.output_ports["notmet"].unit == "hr"
+    assert ep.output_ports["T"].kind == "average"
+    assert ep.output_ports["declared"].kind == "average"  # an explicit declaration wins
+    assert ep._aggregate["notmet"] == "amount"
+
+
+def test_sensor_missing_from_dictionary_must_be_declared(tmp_path):
+    ep = EnergyPlusComponent("office", tmp_path / "m.idf", tmp_path / "m.epw",
+                             sensors={"x": ("Some Plugin Variable", "Core_ZN")}, timestep=4)
+    ep.info = {}
+    with pytest.raises(ConfigurationError, match="Declare their time meaning"):
+        ep._apply_variable_types({"x": {"report": None, "unit": None}})
+
+
+def test_worker_aggregates_by_metadata(tmp_path):
+    """Sub-step aggregation follows the report type read from eplusout.rdd."""
+    from pycosim.energyplus.session import EPlusSession
+
+    (tmp_path / "eplusout.rdd").write_text(RDD_REGULAR)
+    cfg = {"args": ["-w", "x.epw", "-d", str(tmp_path), "in.epJSON"],
+           "sensors": {"notmet": ["Zone Heating Setpoint Not Met Time", "Core_ZN"],
+                       "T": ["Zone Mean Air Temperature", "Core_ZN"]},
+           "aggregate": {"notmet": "average", "T": "average"}, "exchange_every": 4, "declared_kinds": []}
+    s = EPlusSession(api=None, cfg=cfg, channel=None)
+    types = s._variable_types()
+    assert types["notmet"] == {"report": "Sum", "unit": "hr", "level": "Zone"}
+    for _ in range(4):
+        s._accumulate({"notmet": 0.25, "T": 22.0})
+    out = s._aggregated()
+    assert out["notmet"] == pytest.approx(1.0)  # four 15-min sub-steps of 0.25 h -> 1.0 h, not 0.25 h
+    assert out["T"] == pytest.approx(22.0)
+
+
+def test_hvac_variables_accumulate_over_system_substeps(tmp_path):
+    """HVAC-level variables: summed (Sum) or time-averaged (Average) over the HVAC sub-steps of a zone step."""
+    from pycosim.energyplus.session import EPlusSession
+
+    (tmp_path / "eplusout.rdd").write_text(RDD_REGULAR)
+    cfg = {"args": ["-d", str(tmp_path), "in.epJSON"],
+           "sensors": {"q": ["Zone Air System Sensible Cooling Energy", "Core_ZN"],
+                       "qdot": ["Zone Air System Sensible Cooling Rate", "Core_ZN"]},
+           "aggregate": {}, "declared_kinds": []}
+
+    class FakeExchange:
+        values, dt = {}, 0.0
+
+        def kind_of_sim(self, state):
+            return 3
+
+        def system_time_step(self, state):
+            return self.dt
+
+        def get_variable_value(self, state, h):
+            return self.values[h]
+
+    class FakeAPI:
+        exchange = FakeExchange()
+
+    s = EPlusSession(api=FakeAPI(), cfg=cfg, channel=None)
+    s.h_sens = {"q": 1, "qdot": 2}
+    s.resolved = True
+    s._variable_types()
+    assert s.hvac_sensors == {"q": "Sum", "qdot": "Average"}
+    ex = FakeAPI.exchange
+    for dt, q, qdot in ((0.125, 100.0, 1000.0), (0.0625, 40.0, 2000.0), (0.0625, 60.0, 4000.0)):
+        ex.dt, ex.values = dt, {1: q, 2: qdot}
+        s._on_system_end(None)
+    out = s._read(None)  # the raw API value would be the last sub-step only (60 J, 4000 W)
+    assert out["q"] == pytest.approx(200.0)
+    assert out["qdot"] == pytest.approx((0.125 * 1000 + 0.0625 * 2000 + 0.0625 * 4000) / 0.25)

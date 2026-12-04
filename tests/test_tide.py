@@ -482,3 +482,61 @@ def test_sizing_window_keeps_its_duration():
     m.set_timesteps_per_hour(60)
     m.set_sizing_window_minutes(90)
     assert m.sizing_window_steps == 90
+
+
+# ----------------------------------------------- conflicting and matched-delay cases
+def test_window_as_of_an_earlier_message_holds_the_last_published_interval():
+    """Reading with upto (as an asynchronous component or a replayed query does) must ignore later messages but still
+    hold the last interval published by then, even when a later message starts exactly at the window start."""
+    s = _sig("average", "past", 3600.0)
+    s.append(1, 10.0, 0.0, 3600.0)
+    s.append(2, 20.0, 3600.0, 7200.0)
+    v, cov, ids = s.window(3600.0, 4500.0, upto=0)
+    assert v == pytest.approx(10.0) and cov == 0.0 and ids == []
+    assert s.window(3600.0, 4500.0)[0] == pytest.approx(20.0)  # without upto, the later message counts
+    e = _sig("amount", "past", 3600.0)
+    e.append(1, 36.0, 0.0, 3600.0)
+    e.append(2, 72.0, 3600.0, 7200.0)
+    assert e.window(3600.0, 4500.0, upto=0)[0] == pytest.approx(9.0)  # the rate of message 0 over 900 s
+
+
+def test_later_interval_message_supersedes_earlier_one():
+    """A corrected reading (or a newer forecast) for the same interval wins, as for hold signals."""
+    s = _sig("average", "past", 900.0)
+    s.append(1, 10.0, 0.0, 900.0)
+    s.append(2, 20.0, 900.0, 1800.0)
+    s.append(3, 30.0, 0.0, 900.0)  # correction of the first interval, published later
+    v, cov, ids = s.window(0.0, 1800.0)
+    assert v == pytest.approx(25.0) and cov == 1.0 and ids == [2, 1]  # message 0 is superseded
+    # rolling forecasts with overlapping validity: the newest one counts where they overlap
+    f = _sig("average", "ahead", 3600.0)
+    f.append(0, 1.0, 0.0, 7200.0)
+    f.append(1, 2.0, 3600.0, 10800.0)
+    assert f.window(0.0, 3600.0)[0] == pytest.approx(1.0)
+    assert f.window(3600.0, 7200.0)[0] == pytest.approx(2.0)
+    a = _sig("amount", "past", 900.0)
+    a.append(1, 9.0, 0.0, 900.0)
+    a.append(2, 3.0, 0.0, 900.0)
+    assert a.window(0.0, 900.0)[0] == pytest.approx(3.0)
+
+
+def test_blocking_with_same_delay_matches_async_results(tmp_path):
+    def sim(blocking):
+        s = _sim(tmp_path, end="2023-07-03 02:00")
+        s.add(pc.FunctionComponent(lambda t: float(t.hour * 60 + t.minute), name="src", outputs="x"))
+        for i in range(2):
+            s.add(_Slow(f"agent{i}", 0.01, jitter=0.02).make_async(delay="15min", blocking=blocking))
+            s.connect("src.x", f"agent{i}.x")
+        return s.run().df
+
+    assert sim(True).equals(sim(False))
+
+
+def test_blocking_async_call_over_deadline_is_late(tmp_path):
+    sim = _sim(tmp_path, end="2023-07-03 01:00")
+    sim.add(pc.FunctionComponent(lambda t: 1.0, name="src", outputs="x"))
+    sim.add(_Slow("agent", latency=0.1).make_async(deadline=0.02, blocking=True))
+    sim.connect("src.x", "agent.x")
+    res = sim.run()
+    assert res.meta["asynchronous"]["agent"]["late"] >= 1
+    assert (res["agent.u"] == 0.0).all()

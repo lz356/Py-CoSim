@@ -1,0 +1,142 @@
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+{'policy': 'open_loop', 'pair': 1, 'seed': 100, 'base_kWh': 1716.5678858455492, 'independent_kWh': 1588.0002443313117, 'replay_kWh': 1568.1996924958644, 'paired_kWh': 1568.1996924958644, 'saving_independent_pct': 7.489808155819455, 'saving_replay_pct': 8.643304734586799, 'saving_paired_pct': 8.643304734586799, 'paired_decisions_differing_from_base': 0}
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+{'policy': 'open_loop', 'pair': 2, 'seed': 200, 'base_kWh': 1732.736052245519, 'independent_kWh': 1588.3487811465318, 'replay_kWh': 1583.7515095063877, 'paired_kWh': 1583.7515095063877, 'saving_independent_pct': 8.332906267626294, 'saving_replay_pct': 8.598224902520869, 'saving_paired_pct': 8.598224902520869, 'paired_decisions_differing_from_base': 0}
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+{'policy': 'open_loop', 'pair': 3, 'seed': 300, 'base_kWh': 1733.6171504287383, 'independent_kWh': 1584.3573309847518, 'replay_kWh': 1584.917958434071, 'paired_kWh': 1584.917958434071, 'saving_independent_pct': 8.609733666229214, 'saving_replay_pct': 8.577395070064508, 'saving_paired_pct': 8.577395070064508, 'paired_decisions_differing_from_base': 0}
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+{'policy': 'open_loop', 'pair': 4, 'seed': 400, 'base_kWh': 1731.572870370732, 'independent_kWh': 1583.9559547634044, 'replay_kWh': 1582.5578165319546, 'paired_kWh': 1582.5578165319546, 'saving_independent_pct': 8.525018965890974, 'saving_replay_pct': 8.605762794543736, 'saving_paired_pct': 8.605762794543736, 'paired_decisions_differing_from_base': 0}
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+{'policy': 'open_loop', 'pair': 5, 'seed': 500, 'base_kWh': 1734.3832579668074, 'independent_kWh': 1584.5646987596374, 'replay_kWh': 1585.538184245561, 'paired_kWh': 1585.538184245561, 'saving_independent_pct': 8.638146068291741, 'saving_replay_pct': 8.582017442657698, 'saving_paired_pct': 8.582017442657698, 'paired_decisions_differing_from_base': 0}
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+{'policy': 'feedback', 'pair': 1, 'seed': 107, 'base_kWh': 1711.0874372096284, 'independent_kWh': 1569.2704076309506, 'replay_kWh': 1562.7702896659114, 'paired_kWh': 1568.3937513646852, 'saving_independent_pct': 8.28812289160087, 'saving_replay_pct': 8.668005171353876, 'saving_paired_pct': 8.339356758859873, 'paired_decisions_differing_from_base': 13}
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+{'policy': 'feedback', 'pair': 2, 'seed': 207, 'base_kWh': 1705.7352458638381, 'independent_kWh': 1568.5295074631324, 'replay_kWh': 1557.2511528836353, 'paired_kWh': 1563.1091224172435, 'saving_independent_pct': 8.043788667286433, 'saving_replay_pct': 8.704990609782815, 'saving_paired_pct': 8.361562780181886, 'paired_decisions_differing_from_base': 16}
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+{'policy': 'feedback', 'pair': 3, 'seed': 307, 'base_kWh': 1710.577467972129, 'independent_kWh': 1563.2992494046068, 'replay_kWh': 1561.8495209179098, 'paired_kWh': 1568.8378076028537, 'saving_independent_pct': 8.609853767226273, 'saving_replay_pct': 8.694604590491572, 'saving_paired_pct': 8.286070816617631, 'paired_decisions_differing_from_base': 16}
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+{'policy': 'feedback', 'pair': 4, 'seed': 407, 'base_kWh': 1704.793151364273, 'independent_kWh': 1571.7441602365718, 'replay_kWh': 1556.1214742192415, 'paired_kWh': 1563.1530843604314, 'saving_independent_pct': 7.804406711818834, 'saving_replay_pct': 8.720804458069054, 'saving_paired_pct': 8.308343266776564, 'paired_decisions_differing_from_base': 14}
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+{'policy': 'feedback', 'pair': 5, 'seed': 507, 'base_kWh': 1710.3442291129254, 'independent_kWh': 1565.5579945497882, 'replay_kWh': 1561.869378487835, 'paired_kWh': 1567.71759338752, 'saving_independent_pct': 8.465327160382852, 'saving_replay_pct': 8.680992287856416, 'saving_paired_pct': 8.339060248671636, 'paired_decisions_differing_from_base': 9}
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+{
+  "open_loop": {
+    "independent": {
+      "values_pct": [
+        7.489808155819455,
+        8.332906267626294,
+        8.609733666229214,
+        8.525018965890974,
+        8.638146068291741
+      ],
+      "mean_pct": 8.319122624771534,
+      "std_pct": 0.47869001332871913,
+      "range_pp": 1.148337912472286
+    },
+    "replay": {
+      "values_pct": [
+        8.643304734586799,
+        8.598224902520869,
+        8.577395070064508,
+        8.605762794543736,
+        8.582017442657698
+      ],
+      "mean_pct": 8.601340988874721,
+      "std_pct": 0.026158291132038297,
+      "range_pp": 0.06590966452229097
+    },
+    "paired": {
+      "values_pct": [
+        8.643304734586799,
+        8.598224902520869,
+        8.577395070064508,
+        8.605762794543736,
+        8.582017442657698
+      ],
+      "mean_pct": 8.601340988874721,
+      "std_pct": 0.026158291132038297,
+      "range_pp": 0.06590966452229097
+    },
+    "paired_decisions_differing_from_base": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "hourly_decisions_per_run": 168
+  },
+  "feedback": {
+    "independent": {
+      "values_pct": [
+        8.28812289160087,
+        8.043788667286433,
+        8.609853767226273,
+        7.804406711818834,
+        8.465327160382852
+      ],
+      "mean_pct": 8.242299839663053,
+      "std_pct": 0.3233009064768571,
+      "range_pp": 0.8054470554074387
+    },
+    "replay": {
+      "values_pct": [
+        8.668005171353876,
+        8.704990609782815,
+        8.694604590491572,
+        8.720804458069054,
+        8.680992287856416
+      ],
+      "mean_pct": 8.693879423510745,
+      "std_pct": 0.02052131211411186,
+      "range_pp": 0.052799286715178084
+    },
+    "paired": {
+      "values_pct": [
+        8.339356758859873,
+        8.361562780181886,
+        8.286070816617631,
+        8.308343266776564,
+        8.339060248671636
+      ],
+      "mean_pct": 8.326878774221518,
+      "std_pct": 0.02964761006352519,
+      "range_pp": 0.07549196356425547
+    },
+    "paired_decisions_differing_from_base": [
+      13,
+      16,
+      16,
+      14,
+      9
+    ],
+    "hourly_decisions_per_run": 168
+  },
+  "replay_check": {
+    "series_compared": 19,
+    "series": [
+      "ai.clg_sp",
+      "ai.latency",
+      "ai.valid",
+      "grid.E_export",
+      "grid.E_import",
+      "grid.P_export",
+      "grid.P_import",
+      "grid.cost",
+      "grid.peak",
+      "office.P_facility",
+      "office.P_hvac",
+      "office.T_core_zn",
+      "office.T_out",
+      "office.T_perimeter_zn_1",
+      "office.T_perimeter_zn_2",
+      "office.T_perimeter_zn_3",
+      "office.T_perimeter_zn_4",
+      "tariff.is_peak",
+      "tariff.price"
+    ],
+    "max_abs_diff_any_series": 0.0,
+    "steps": 672
+  }
+}
