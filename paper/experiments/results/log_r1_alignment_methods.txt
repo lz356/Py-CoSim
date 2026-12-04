@@ -1,0 +1,116 @@
+{'price': 'TOU', 'h_producer_min': 15, 'h_meter_min': 15, 'method': 'latest', 'net_energy_err_pct': 0.0081, 'net_cost_err_pct': 1.6804, 'interval_cost_err_max_pct': 149.6115}
+{'price': 'TOU', 'h_producer_min': 15, 'h_meter_min': 15, 'method': 'linear', 'net_energy_err_pct': 0.0329, 'net_cost_err_pct': 1.6479, 'interval_cost_err_max_pct': 96.524}
+{'price': 'TOU', 'h_producer_min': 15, 'h_meter_min': 15, 'method': 'resample_left', 'net_energy_err_pct': 0.0576, 'net_cost_err_pct': 1.7187, 'interval_cost_err_max_pct': 48.4407}
+{'price': 'TOU', 'h_producer_min': 15, 'h_meter_min': 15, 'method': 'resample_right', 'net_energy_err_pct': 0.0081, 'net_cost_err_pct': 1.5333, 'interval_cost_err_max_pct': 149.6115}
+{'price': 'TOU', 'h_producer_min': 15, 'h_meter_min': 15, 'method': 'tide', 'net_energy_err_pct': 0.0081, 'net_cost_err_pct': 0.0072, 'interval_cost_err_max_pct': 0.0343}
+{'price': 'TOU', 'h_producer_min': 15, 'h_meter_min': 60, 'method': 'latest', 'net_energy_err_pct': 0.1298, 'net_cost_err_pct': 4.0908, 'interval_cost_err_max_pct': 119.8353}
+{'price': 'TOU', 'h_producer_min': 15, 'h_meter_min': 60, 'method': 'linear', 'net_energy_err_pct': 0.0329, 'net_cost_err_pct': 1.6479, 'interval_cost_err_max_pct': 39.3818}
+{'price': 'TOU', 'h_producer_min': 15, 'h_meter_min': 60, 'method': 'resample_left', 'net_energy_err_pct': 0.0945, 'net_cost_err_pct': 1.7473, 'interval_cost_err_max_pct': 41.3793}
+{'price': 'TOU', 'h_producer_min': 15, 'h_meter_min': 60, 'method': 'resample_right', 'net_energy_err_pct': 0.0081, 'net_cost_err_pct': 1.7893, 'interval_cost_err_max_pct': 37.3844}
+{'price': 'TOU', 'h_producer_min': 15, 'h_meter_min': 60, 'method': 'tide', 'net_energy_err_pct': 0.0081, 'net_cost_err_pct': 0.0072, 'interval_cost_err_max_pct': 0.0277}
+{'price': 'TOU', 'h_producer_min': 5, 'h_meter_min': 60, 'method': 'latest', 'net_energy_err_pct': 0.1298, 'net_cost_err_pct': 3.2761, 'interval_cost_err_max_pct': 116.9735}
+{'price': 'TOU', 'h_producer_min': 5, 'h_meter_min': 60, 'method': 'linear', 'net_energy_err_pct': 0.0037, 'net_cost_err_pct': 0.5889, 'interval_cost_err_max_pct': 13.3167}
+{'price': 'TOU', 'h_producer_min': 5, 'h_meter_min': 60, 'method': 'resample_left', 'net_energy_err_pct': 0.0262, 'net_cost_err_pct': 0.5436, 'interval_cost_err_max_pct': 14.1877}
+{'price': 'TOU', 'h_producer_min': 5, 'h_meter_min': 60, 'method': 'resample_right', 'net_energy_err_pct': 0.0009, 'net_cost_err_pct': 0.8661, 'interval_cost_err_max_pct': 15.8533}
+{'price': 'TOU', 'h_producer_min': 5, 'h_meter_min': 60, 'method': 'tide', 'net_energy_err_pct': 0.0009, 'net_cost_err_pct': 0.0003, 'interval_cost_err_max_pct': 0.0238}
+{'price': 'TOU', 'h_producer_min': 60, 'h_meter_min': 15, 'method': 'latest', 'net_energy_err_pct': -0.2567, 'net_cost_err_pct': 6.7889, 'interval_cost_err_max_pct': 217.3326}
+{'price': 'TOU', 'h_producer_min': 60, 'h_meter_min': 15, 'method': 'linear', 'net_energy_err_pct': -0.2402, 'net_cost_err_pct': 6.5957, 'interval_cost_err_max_pct': 210.8931}
+{'price': 'TOU', 'h_producer_min': 60, 'h_meter_min': 15, 'method': 'resample_left', 'net_energy_err_pct': -0.2567, 'net_cost_err_pct': 6.5007, 'interval_cost_err_max_pct': 217.3326}
+{'price': 'TOU', 'h_producer_min': 60, 'h_meter_min': 15, 'method': 'resample_right', 'net_energy_err_pct': -0.2567, 'net_cost_err_pct': 6.5967, 'interval_cost_err_max_pct': 217.3326}
+{'price': 'TOU', 'h_producer_min': 60, 'h_meter_min': 15, 'method': 'tide', 'net_energy_err_pct': -0.2567, 'net_cost_err_pct': 5.3582, 'interval_cost_err_max_pct': 122.3536}
+{'price': 'TOU 16:30', 'h_producer_min': 15, 'h_meter_min': 15, 'method': 'latest', 'net_energy_err_pct': 0.0081, 'net_cost_err_pct': 0.9387, 'interval_cost_err_max_pct': 167.4393}
+{'price': 'TOU 16:30', 'h_producer_min': 15, 'h_meter_min': 15, 'method': 'linear', 'net_energy_err_pct': 0.0329, 'net_cost_err_pct': 1.1157, 'interval_cost_err_max_pct': 95.9466}
+{'price': 'TOU 16:30', 'h_producer_min': 15, 'h_meter_min': 15, 'method': 'resample_left', 'net_energy_err_pct': 0.0576, 'net_cost_err_pct': 0.9768, 'interval_cost_err_max_pct': 48.1509}
+{'price': 'TOU 16:30', 'h_producer_min': 15, 'h_meter_min': 15, 'method': 'resample_right', 'net_energy_err_pct': 0.0081, 'net_cost_err_pct': 1.241, 'interval_cost_err_max_pct': 148.7166}
+{'price': 'TOU 16:30', 'h_producer_min': 15, 'h_meter_min': 15, 'method': 'tide', 'net_energy_err_pct': 0.0081, 'net_cost_err_pct': 0.0071, 'interval_cost_err_max_pct': 0.0341}
+{'price': 'TOU 16:30', 'h_producer_min': 15, 'h_meter_min': 60, 'method': 'latest', 'net_energy_err_pct': 0.1298, 'net_cost_err_pct': 2.5912, 'interval_cost_err_max_pct': 81.3978}
+{'price': 'TOU 16:30', 'h_producer_min': 15, 'h_meter_min': 60, 'method': 'linear', 'net_energy_err_pct': 0.0329, 'net_cost_err_pct': 1.1157, 'interval_cost_err_max_pct': 39.1462}
+{'price': 'TOU 16:30', 'h_producer_min': 15, 'h_meter_min': 60, 'method': 'resample_left', 'net_energy_err_pct': 0.0945, 'net_cost_err_pct': 1.6816, 'interval_cost_err_max_pct': 41.1317}
+{'price': 'TOU 16:30', 'h_producer_min': 15, 'h_meter_min': 60, 'method': 'resample_right', 'net_energy_err_pct': 0.0081, 'net_cost_err_pct': 1.7807, 'interval_cost_err_max_pct': 37.1607}
+{'price': 'TOU 16:30', 'h_producer_min': 15, 'h_meter_min': 60, 'method': 'tide', 'net_energy_err_pct': 0.0081, 'net_cost_err_pct': 0.5839, 'interval_cost_err_max_pct': 11.374}
+{'price': 'TOU 16:30', 'h_producer_min': 5, 'h_meter_min': 60, 'method': 'latest', 'net_energy_err_pct': 0.1298, 'net_cost_err_pct': 2.1871, 'interval_cost_err_max_pct': 81.3438}
+{'price': 'TOU 16:30', 'h_producer_min': 5, 'h_meter_min': 60, 'method': 'linear', 'net_energy_err_pct': 0.0037, 'net_cost_err_pct': 0.2732, 'interval_cost_err_max_pct': 13.237}
+{'price': 'TOU 16:30', 'h_producer_min': 5, 'h_meter_min': 60, 'method': 'resample_left', 'net_energy_err_pct': 0.0262, 'net_cost_err_pct': 0.9177, 'interval_cost_err_max_pct': 19.157}
+{'price': 'TOU 16:30', 'h_producer_min': 5, 'h_meter_min': 60, 'method': 'resample_right', 'net_energy_err_pct': 0.0009, 'net_cost_err_pct': 0.8457, 'interval_cost_err_max_pct': 21.487}
+{'price': 'TOU 16:30', 'h_producer_min': 5, 'h_meter_min': 60, 'method': 'tide', 'net_energy_err_pct': 0.0009, 'net_cost_err_pct': 0.5774, 'interval_cost_err_max_pct': 11.3557}
+{'price': 'TOU 16:30', 'h_producer_min': 60, 'h_meter_min': 15, 'method': 'latest', 'net_energy_err_pct': -0.2567, 'net_cost_err_pct': 5.5771, 'interval_cost_err_max_pct': 216.0326}
+{'price': 'TOU 16:30', 'h_producer_min': 60, 'h_meter_min': 15, 'method': 'linear', 'net_energy_err_pct': -0.2402, 'net_cost_err_pct': 5.3869, 'interval_cost_err_max_pct': 209.6316}
+{'price': 'TOU 16:30', 'h_producer_min': 60, 'h_meter_min': 15, 'method': 'resample_left', 'net_energy_err_pct': -0.2567, 'net_cost_err_pct': 5.2907, 'interval_cost_err_max_pct': 216.0326}
+{'price': 'TOU 16:30', 'h_producer_min': 60, 'h_meter_min': 15, 'method': 'resample_right', 'net_energy_err_pct': -0.2567, 'net_cost_err_pct': 5.3861, 'interval_cost_err_max_pct': 216.0326}
+{'price': 'TOU 16:30', 'h_producer_min': 60, 'h_meter_min': 15, 'method': 'tide', 'net_energy_err_pct': -0.2567, 'net_cost_err_pct': 4.155, 'interval_cost_err_max_pct': 121.6218}
+{'price': 'RTP 5 min', 'h_producer_min': 15, 'h_meter_min': 15, 'method': 'latest', 'net_energy_err_pct': 0.0081, 'net_cost_err_pct': -1.2941, 'interval_cost_err_max_pct': 87.0778}
+{'price': 'RTP 5 min', 'h_producer_min': 15, 'h_meter_min': 15, 'method': 'linear', 'net_energy_err_pct': 0.0329, 'net_cost_err_pct': -0.4788, 'interval_cost_err_max_pct': 43.4007}
+{'price': 'RTP 5 min', 'h_producer_min': 15, 'h_meter_min': 15, 'method': 'resample_left', 'net_energy_err_pct': 0.0576, 'net_cost_err_pct': -0.7174, 'interval_cost_err_max_pct': 30.8137}
+{'price': 'RTP 5 min', 'h_producer_min': 15, 'h_meter_min': 15, 'method': 'resample_right', 'net_energy_err_pct': 0.0081, 'net_cost_err_pct': -0.2296, 'interval_cost_err_max_pct': 87.8254}
+{'price': 'RTP 5 min', 'h_producer_min': 15, 'h_meter_min': 15, 'method': 'tide', 'net_energy_err_pct': 0.0081, 'net_cost_err_pct': -0.0028, 'interval_cost_err_max_pct': 0.949}
+{'price': 'RTP 5 min', 'h_producer_min': 15, 'h_meter_min': 60, 'method': 'latest', 'net_energy_err_pct': 0.1298, 'net_cost_err_pct': 3.303, 'interval_cost_err_max_pct': 101.1792}
+{'price': 'RTP 5 min', 'h_producer_min': 15, 'h_meter_min': 60, 'method': 'linear', 'net_energy_err_pct': 0.0329, 'net_cost_err_pct': -0.4788, 'interval_cost_err_max_pct': 11.574}
+{'price': 'RTP 5 min', 'h_producer_min': 15, 'h_meter_min': 60, 'method': 'resample_left', 'net_energy_err_pct': 0.0945, 'net_cost_err_pct': -0.6785, 'interval_cost_err_max_pct': 18.7775}
+{'price': 'RTP 5 min', 'h_producer_min': 15, 'h_meter_min': 60, 'method': 'resample_right', 'net_energy_err_pct': 0.0081, 'net_cost_err_pct': -0.2734, 'interval_cost_err_max_pct': 16.4339}
+{'price': 'RTP 5 min', 'h_producer_min': 15, 'h_meter_min': 60, 'method': 'tide', 'net_energy_err_pct': 0.0081, 'net_cost_err_pct': -0.002, 'interval_cost_err_max_pct': 1.924}
+{'price': 'RTP 5 min', 'h_producer_min': 5, 'h_meter_min': 60, 'method': 'latest', 'net_energy_err_pct': 0.1298, 'net_cost_err_pct': 3.6218, 'interval_cost_err_max_pct': 100.818}
+{'price': 'RTP 5 min', 'h_producer_min': 5, 'h_meter_min': 60, 'method': 'linear', 'net_energy_err_pct': 0.0037, 'net_cost_err_pct': -0.232, 'interval_cost_err_max_pct': 4.0319}
+{'price': 'RTP 5 min', 'h_producer_min': 5, 'h_meter_min': 60, 'method': 'resample_left', 'net_energy_err_pct': 0.0262, 'net_cost_err_pct': -0.2355, 'interval_cost_err_max_pct': 6.4826}
+{'price': 'RTP 5 min', 'h_producer_min': 5, 'h_meter_min': 60, 'method': 'resample_right', 'net_energy_err_pct': 0.0009, 'net_cost_err_pct': -0.2037, 'interval_cost_err_max_pct': 7.593}
+{'price': 'RTP 5 min', 'h_producer_min': 5, 'h_meter_min': 60, 'method': 'tide', 'net_energy_err_pct': 0.0009, 'net_cost_err_pct': -0.0088, 'interval_cost_err_max_pct': 1.924}
+{'price': 'RTP 5 min', 'h_producer_min': 60, 'h_meter_min': 15, 'method': 'latest', 'net_energy_err_pct': -0.2567, 'net_cost_err_pct': -3.8021, 'interval_cost_err_max_pct': 108.533}
+{'price': 'RTP 5 min', 'h_producer_min': 60, 'h_meter_min': 15, 'method': 'linear', 'net_energy_err_pct': -0.2402, 'net_cost_err_pct': -3.0498, 'interval_cost_err_max_pct': 100.6977}
+{'price': 'RTP 5 min', 'h_producer_min': 60, 'h_meter_min': 15, 'method': 'resample_left', 'net_energy_err_pct': -0.2567, 'net_cost_err_pct': -2.8716, 'interval_cost_err_max_pct': 100.4538}
+{'price': 'RTP 5 min', 'h_producer_min': 60, 'h_meter_min': 15, 'method': 'resample_right', 'net_energy_err_pct': -0.2567, 'net_cost_err_pct': -3.0832, 'interval_cost_err_max_pct': 100.9416}
+{'price': 'RTP 5 min', 'h_producer_min': 60, 'h_meter_min': 15, 'method': 'tide', 'net_energy_err_pct': -0.2567, 'net_cost_err_pct': -3.0866, 'interval_cost_err_max_pct': 100.4538}
+{
+  "worst_abs_errors_meter_not_faster": {
+    "latest": {
+      "net_energy_pct": 0.12981203756725623,
+      "net_cost_pct": 4.090797486806097,
+      "interval_energy_max_pct": 75.28075864685584,
+      "interval_cost_max_pct": 167.43930198920108
+    },
+    "linear": {
+      "net_energy_pct": 0.03285583418053406,
+      "net_cost_pct": 1.6478931699059896,
+      "interval_energy_max_pct": 41.54088301533036,
+      "interval_cost_max_pct": 96.52396035796448
+    },
+    "resample_left": {
+      "net_energy_pct": 0.09452361245774199,
+      "net_cost_pct": 1.7472991724202247,
+      "interval_energy_max_pct": 20.847339480837782,
+      "interval_cost_max_pct": 48.44065950342944
+    },
+    "resample_right": {
+      "net_energy_pct": 0.00810583588610747,
+      "net_cost_pct": 1.78931107833451,
+      "interval_energy_max_pct": 64.38809560143171,
+      "interval_cost_max_pct": 149.61150404684042
+    },
+    "tide": {
+      "net_energy_pct": 0.00810583588610747,
+      "net_cost_pct": 0.5839149312020231,
+      "interval_energy_max_pct": 0.03253845558660744,
+      "interval_cost_max_pct": 11.373951929685989
+    }
+  },
+  "tide_by_price_meter_not_faster": {
+    "RTP 5 min": {
+      "net_cost_pct": 0.00882984043724111,
+      "interval_cost_max_pct": 1.9240300161119237,
+      "interval_cost_mean_pct": 0.45927799046590567
+    },
+    "TOU": {
+      "net_cost_pct": 0.007247169158342004,
+      "interval_cost_max_pct": 0.034280782858957456,
+      "interval_cost_mean_pct": 0.011198745587977808
+    },
+    "TOU 16:30": {
+      "net_cost_pct": 0.5839149312020231,
+      "interval_cost_max_pct": 11.373951929685989,
+      "interval_cost_mean_pct": 0.5872809608133098
+    }
+  },
+  "worked_example": {
+    "exact_usd": 15.0,
+    "product_of_hourly_means_usd": 10.0,
+    "error_pct": -33.333333333333336
+  }
+}

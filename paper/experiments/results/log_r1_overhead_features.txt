@@ -1,0 +1,107 @@
+{'test': 'hub', 'mode': 'latest', 'repeat': 1, 'wall_s': 0.78590889996849, 'us_per_component_step': 5.430547954453358, 'messages_recorded': 0}
+{'test': 'hub', 'mode': 'aligned', 'repeat': 1, 'wall_s': 0.9138971997890621, 'us_per_component_step': 6.314933663550733, 'messages_recorded': 0}
+{'test': 'hub', 'mode': 'aligned+quality', 'repeat': 1, 'wall_s': 1.935030700173229, 'us_per_component_step': 13.370858901141714, 'messages_recorded': 0}
+{'test': 'hub', 'mode': 'aligned+quality+record', 'repeat': 1, 'wall_s': 2.554665599949658, 'us_per_component_step': 17.65247097809327, 'messages_recorded': 144720}
+{'test': 'hub', 'mode': 'aligned+quality+record+trace', 'repeat': 1, 'wall_s': 2.9258779999800026, 'us_per_component_step': 20.217509673714776, 'messages_recorded': 144720}
+{'test': 'hub', 'mode': 'latest', 'repeat': 2, 'wall_s': 1.2497354000806808, 'us_per_component_step': 8.63554035434412, 'messages_recorded': 0}
+{'test': 'hub', 'mode': 'aligned', 'repeat': 2, 'wall_s': 1.4600711001548916, 'us_per_component_step': 10.088937950213458, 'messages_recorded': 0}
+{'test': 'hub', 'mode': 'aligned+quality', 'repeat': 2, 'wall_s': 1.5776058998890221, 'us_per_component_step': 10.901091071648853, 'messages_recorded': 0}
+{'test': 'hub', 'mode': 'aligned+quality+record', 'repeat': 2, 'wall_s': 2.6874309999402612, 'us_per_component_step': 18.569865947624802, 'messages_recorded': 144720}
+{'test': 'hub', 'mode': 'aligned+quality+record+trace', 'repeat': 2, 'wall_s': 2.8894015999976546, 'us_per_component_step': 19.965461580967762, 'messages_recorded': 144720}
+{'test': 'hub', 'mode': 'latest', 'repeat': 3, 'wall_s': 1.3653597000520676, 'us_per_component_step': 9.434492123079517, 'messages_recorded': 0}
+{'test': 'hub', 'mode': 'aligned', 'repeat': 3, 'wall_s': 1.6326514000538737, 'us_per_component_step': 11.281449696336882, 'messages_recorded': 0}
+{'test': 'hub', 'mode': 'aligned+quality', 'repeat': 3, 'wall_s': 1.7036188000347465, 'us_per_component_step': 11.771826976470056, 'messages_recorded': 0}
+{'test': 'hub', 'mode': 'aligned+quality+record', 'repeat': 3, 'wall_s': 2.6390261000487953, 'us_per_component_step': 18.23539317336094, 'messages_recorded': 144720}
+{'test': 'hub', 'mode': 'aligned+quality+record+trace', 'repeat': 3, 'wall_s': 2.8162813000380993, 'us_per_component_step': 19.460207988101846, 'messages_recorded': 144720}
+{'test': 'hub', 'mode': 'latest', 'repeat': 4, 'wall_s': 1.3056375000160187, 'us_per_component_step': 9.021817993477189, 'messages_recorded': 0}
+{'test': 'hub', 'mode': 'aligned', 'repeat': 4, 'wall_s': 1.5168432998470962, 'us_per_component_step': 10.481227887279548, 'messages_recorded': 0}
+{'test': 'hub', 'mode': 'aligned+quality', 'repeat': 4, 'wall_s': 1.8542506999801844, 'us_per_component_step': 12.812677584163795, 'messages_recorded': 0}
+{'test': 'hub', 'mode': 'aligned+quality+record', 'repeat': 4, 'wall_s': 2.68721290002577, 'us_per_component_step': 18.56835890012279, 'messages_recorded': 144720}
+{'test': 'hub', 'mode': 'aligned+quality+record+trace', 'repeat': 4, 'wall_s': 2.6838577000889927, 'us_per_component_step': 18.545174820957662, 'messages_recorded': 144720}
+{'test': 'hub', 'mode': 'latest', 'repeat': 5, 'wall_s': 1.2821803002152592, 'us_per_component_step': 8.859731206573102, 'messages_recorded': 0}
+{'test': 'hub', 'mode': 'aligned', 'repeat': 5, 'wall_s': 1.6197563998866826, 'us_per_component_step': 11.192346599548664, 'messages_recorded': 0}
+{'test': 'hub', 'mode': 'aligned+quality', 'repeat': 5, 'wall_s': 1.707335300045088, 'us_per_component_step': 11.797507601196019, 'messages_recorded': 0}
+{'test': 'hub', 'mode': 'aligned+quality+record', 'repeat': 5, 'wall_s': 3.7289760999847203, 'us_per_component_step': 25.766833195029854, 'messages_recorded': 144720}
+{'test': 'hub', 'mode': 'aligned+quality+record+trace', 'repeat': 5, 'wall_s': 2.857789400033653, 'us_per_component_step': 19.74702459945863, 'messages_recorded': 144720}
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+{'test': 'energyplus_week', 'mode': 'all_off', 'repeat': 1, 'wall_s': 2.0536567999515682, 'steps': 672, 'messages_recorded': 0}
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+{'test': 'energyplus_week', 'mode': 'all_on', 'repeat': 1, 'wall_s': 2.418046500068158, 'steps': 672, 'messages_recorded': 10920}
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+{'test': 'energyplus_week', 'mode': 'all_off', 'repeat': 2, 'wall_s': 2.017578699858859, 'steps': 672, 'messages_recorded': 0}
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+{'test': 'energyplus_week', 'mode': 'all_on', 'repeat': 2, 'wall_s': 2.0766315998043865, 'steps': 672, 'messages_recorded': 10920}
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+{'test': 'energyplus_week', 'mode': 'all_off', 'repeat': 3, 'wall_s': 2.0236674998886883, 'steps': 672, 'messages_recorded': 0}
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+{'test': 'energyplus_week', 'mode': 'all_on', 'repeat': 3, 'wall_s': 2.0836171999108046, 'steps': 672, 'messages_recorded': 10920}
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+{'test': 'energyplus_week', 'mode': 'all_off', 'repeat': 4, 'wall_s': 2.0217548001091927, 'steps': 672, 'messages_recorded': 0}
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+{'test': 'energyplus_week', 'mode': 'all_on', 'repeat': 4, 'wall_s': 2.13091199984774, 'steps': 672, 'messages_recorded': 10920}
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+{'test': 'energyplus_week', 'mode': 'all_off', 'repeat': 5, 'wall_s': 1.9737082000356168, 'steps': 672, 'messages_recorded': 0}
+[pycosim] WARNING office: the model was prepared for 1 time steps per hour and now runs with 4. Its autosizing averages design loads over 6 time steps, i.e. 90 min instead of 360 min, which can change autosized equipment (and energy use) noticeably. To keep the original window, pass preprocess=lambda m: m.set_sizing_window_minutes(360), or use step_size= with the model's own timestep.
+{'test': 'energyplus_week', 'mode': 'all_on', 'repeat': 5, 'wall_s': 2.108819300075993, 'steps': 672, 'messages_recorded': 10920}
+{
+  "hub_us_per_component_step": {
+    "latest": {
+      "median": 8.859731206573102,
+      "min": 5.430547954453358,
+      "max": 9.434492123079517
+    },
+    "aligned": {
+      "median": 10.481227887279548,
+      "min": 6.314933663550733,
+      "max": 11.281449696336882
+    },
+    "aligned+quality": {
+      "median": 11.797507601196019,
+      "min": 10.901091071648853,
+      "max": 13.370858901141714
+    },
+    "aligned+quality+record": {
+      "median": 18.56835890012279,
+      "min": 17.65247097809327,
+      "max": 25.766833195029854
+    },
+    "aligned+quality+record+trace": {
+      "median": 19.74702459945863,
+      "min": 18.545174820957662,
+      "max": 20.217509673714776
+    }
+  },
+  "hub_increment_us": {
+    "aligned": 1.6214966807064464,
+    "aligned+quality": 1.3162797139164706,
+    "aligned+quality+record": 6.77085129892677,
+    "aligned+quality+record+trace": 1.1786656993358413
+  },
+  "energyplus_week_s": {
+    "all_off": {
+      "median": 2.0217548001091927,
+      "min": 1.9737082000356168,
+      "max": 2.0536567999515682,
+      "mean": 2.018073199968785,
+      "std": 0.02863363716134895
+    },
+    "all_on": {
+      "median": 2.108819300075993,
+      "min": 2.0766315998043865,
+      "max": 2.418046500068158,
+      "mean": 2.1636053199414165,
+      "std": 0.14385166199616625
+    }
+  },
+  "energyplus_week_increase_pct": 4.306382750375959,
+  "repeats_hub": 5,
+  "repeats_energyplus": 5,
+  "machine": {
+    "cpu": "11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz",
+    "physical_cores": 4,
+    "logical_cores": 8,
+    "memory_gb": 16,
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  }
+}

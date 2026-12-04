@@ -171,9 +171,10 @@ def test_sensors_and_meters(override_run):
     # CLGSETP_SCH: 24 C from 06:00 to 22:00 on weekdays, 26.7 C otherwise. With daylight saving removed the
     # schedule follows the co-simulation clock (values observed at t describe the step ending at t).
     sp = df["base.sp"]
-    assert (sp.loc["2023-07-03 06:15":"2023-07-03 22:00"] == 24.0).all()
-    assert (sp.loc["2023-07-03 00:15":"2023-07-03 06:00"] == 26.7).all()
-    assert (sp.loc["2023-07-03 22:15":] == 26.7).all()
+    # (an HVAC-level variable, time-averaged over the system sub-steps: equal up to floating-point rounding)
+    np.testing.assert_allclose(sp.loc["2023-07-03 06:15":"2023-07-03 22:00"], 24.0, rtol=0, atol=1e-9)
+    np.testing.assert_allclose(sp.loc["2023-07-03 00:15":"2023-07-03 06:00"], 26.7, rtol=0, atol=1e-9)
+    np.testing.assert_allclose(sp.loc["2023-07-03 22:15":], 26.7, rtol=0, atol=1e-9)
     p = df["base.P_W"].iloc[1:]
     assert (p > 0).all()
     e_j = df["base.E_J"].iloc[1:]
@@ -204,7 +205,7 @@ def test_actuator_override_and_release(override_run):
     before = df.loc[:"2023-07-03 10:00"]
     pd.testing.assert_series_equal(before["ovr.T_core"], before["base.T_core"], check_names=False)
     # values observed at t describe the step that ends at t -> the override shows from 10:15 to 12:00
-    assert (df["ovr.sp"].loc["2023-07-03 10:15":"2023-07-03 12:00"] == 30.0).all()
+    np.testing.assert_allclose(df["ovr.sp"].loc["2023-07-03 10:15":"2023-07-03 12:00"], 30.0, rtol=0, atol=1e-9)
     assert df["ovr.T_core"].loc["2023-07-03 12:00"] > df["base.T_core"].loc["2023-07-03 12:00"] + 2.0
     assert df["ovr.P_W"].loc["2023-07-03 11:00"] < df["base.P_W"].loc["2023-07-03 11:00"]
     # None releases the actuator: the schedule applies again (EnergyPlus applies a released schedule

@@ -1,3 +1,3 @@
 method,seconds_per_exchange
-Py-CoSim 2 data bus (publish + read),9.24080004915595e-06
-Py-CoSim 0.x CSV file (write + read),0.05376326833308364
+Py-CoSim 2 data bus (publish + read),4.175700014457106e-06
+Py-CoSim 0.x CSV file (write + read),0.007663665999813626

@@ -1,0 +1,56 @@
+{
+  "worst_abs_errors_meter_not_faster": {
+    "latest": {
+      "net_energy_pct": 0.12981203756725623,
+      "net_cost_pct": 4.090797486806097,
+      "interval_energy_max_pct": 75.28075864685584,
+      "interval_cost_max_pct": 167.43930198920108
+    },
+    "linear": {
+      "net_energy_pct": 0.03285583418053406,
+      "net_cost_pct": 1.6478931699059896,
+      "interval_energy_max_pct": 41.54088301533036,
+      "interval_cost_max_pct": 96.52396035796448
+    },
+    "resample_left": {
+      "net_energy_pct": 0.09452361245774199,
+      "net_cost_pct": 1.7472991724202247,
+      "interval_energy_max_pct": 20.847339480837782,
+      "interval_cost_max_pct": 48.44065950342944
+    },
+    "resample_right": {
+      "net_energy_pct": 0.00810583588610747,
+      "net_cost_pct": 1.78931107833451,
+      "interval_energy_max_pct": 64.38809560143171,
+      "interval_cost_max_pct": 149.61150404684042
+    },
+    "tide": {
+      "net_energy_pct": 0.00810583588610747,
+      "net_cost_pct": 0.5839149312020231,
+      "interval_energy_max_pct": 0.03253845558660744,
+      "interval_cost_max_pct": 11.373951929685989
+    }
+  },
+  "tide_by_price_meter_not_faster": {
+    "RTP 5 min": {
+      "net_cost_pct": 0.00882984043724111,
+      "interval_cost_max_pct": 1.9240300161119237,
+      "interval_cost_mean_pct": 0.45927799046590567
+    },
+    "TOU": {
+      "net_cost_pct": 0.007247169158342004,
+      "interval_cost_max_pct": 0.034280782858957456,
+      "interval_cost_mean_pct": 0.011198745587977808
+    },
+    "TOU 16:30": {
+      "net_cost_pct": 0.5839149312020231,
+      "interval_cost_max_pct": 11.373951929685989,
+      "interval_cost_mean_pct": 0.5872809608133098
+    }
+  },
+  "worked_example": {
+    "exact_usd": 15.0,
+    "product_of_hourly_means_usd": 10.0,
+    "error_pct": -33.333333333333336
+  }
+}

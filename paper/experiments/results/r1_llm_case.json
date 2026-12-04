@@ -1,0 +1,84 @@
+{
+  "model": "mistral-7b-instruct-v0.1.Q5_0.gguf",
+  "server": "LM Studio 0.2.12 (local, CPU)",
+  "temperature": 0.7,
+  "decisions_per_run": 48,
+  "runs": [
+    {
+      "run": "live_1",
+      "wall_s": 3780.131462499965,
+      "energy_kWh": 511.5746309558365,
+      "cost_usd": 71.91236077564058,
+      "mean_clg_sp_occupied": 26.625,
+      "max_T_core_occupied": 28.844977468816325,
+      "calls": 48,
+      "valid": 48,
+      "fallback": 0,
+      "clipped": 1,
+      "rate_limited": 0,
+      "latency_median_s": 75.44819595001172,
+      "latency_p90_s": 86.78277940000407,
+      "latency_min_s": 62.52690210007131,
+      "latency_max_s": 142.47700039995834
+    },
+    {
+      "run": "live_2",
+      "wall_s": 3357.4746119999327,
+      "energy_kWh": 518.3762389062659,
+      "cost_usd": 73.8431599665841,
+      "mean_clg_sp_occupied": 26.708333333333332,
+      "max_T_core_occupied": 28.499986145556125,
+      "calls": 48,
+      "valid": 48,
+      "fallback": 0,
+      "clipped": 1,
+      "rate_limited": 0,
+      "latency_median_s": 66.08011774998158,
+      "latency_p90_s": 72.89956074999648,
+      "latency_min_s": 59.71117730019614,
+      "latency_max_s": 139.0410043001175
+    },
+    {
+      "run": "replay_1",
+      "wall_s": 2.8883954000193626,
+      "energy_kWh": 511.5746309558365,
+      "cost_usd": 71.91236077564058,
+      "mean_clg_sp_occupied": 26.625,
+      "max_T_core_occupied": 28.844977468816325,
+      "max_abs_diff_vs_live_1": 0.0
+    },
+    {
+      "run": "async_deadline",
+      "wall_s": 3316.225797299994,
+      "energy_kWh": 515.8513833540745,
+      "cost_usd": 73.62149313114489,
+      "mean_clg_sp_occupied": 26.378125,
+      "max_T_core_occupied": 28.00389344287043,
+      "calls": 48,
+      "valid": 47,
+      "fallback": 0,
+      "clipped": 0,
+      "rate_limited": 0,
+      "deadline_s": 75.44819595001172,
+      "late_answers": 13
+    }
+  ],
+  "decisions_differing_live_1_vs_live_2": 46,
+  "max_setpoint_difference_live_1_vs_live_2": 4.5,
+  "example_reasons_live_1": [
+    "Maintain core zone temperature within comfortable range while avoiding expensive electricity during peak hours.",
+    "keep people comfortable during working hours while avoiding expensive electricity when the price is high",
+    "Comfortable temperature for core zone",
+    "Maintain comfort and reduce energy usage during working hours.",
+    "Keep people comfortable during working hours",
+    "Comfortable temperature for core zone and avoid expensive electricity"
+  ],
+  "machine": {
+    "cpu": "11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz",
+    "physical_cores": 4,
+    "logical_cores": 8,
+    "memory_gb": 16,
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  }
+}

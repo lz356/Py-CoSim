@@ -1,0 +1,84 @@
+{
+  "messages": 288,
+  "defects": {
+    "ok": 198,
+    "missing": 35,
+    "delayed": 36,
+    "corrected": 13,
+    "spike": 4,
+    "nan": 2
+  },
+  "variants": [
+    {
+      "variant": "clean",
+      "hours": 71,
+      "net_energy_err_pct": 2.220446049250313e-14,
+      "net_cost_err_pct": -2.220446049250313e-14,
+      "interval_energy_err_max_pct": 1.0658141036401503e-12,
+      "interval_energy_err_mean_pct": 1.9921466667217595e-13,
+      "interval_cost_err_max_pct": 1.4876988529977098e-12,
+      "reads_with_partial_coverage": 1,
+      "min_coverage": 0.0,
+      "quality_counts": {},
+      "messages_published": null
+    },
+    {
+      "variant": "tide_bounds",
+      "hours": 71,
+      "net_energy_err_pct": -0.11650853772088299,
+      "net_cost_err_pct": -0.0864121009764518,
+      "interval_energy_err_max_pct": 21.07568776690747,
+      "interval_energy_err_mean_pct": 2.0893808277920054,
+      "interval_cost_err_max_pct": 21.075687766907492,
+      "reads_with_partial_coverage": 36,
+      "min_coverage": 0.0,
+      "quality_counts": {
+        "fallback": 6,
+        "ok": 259
+      },
+      "messages_published": null
+    },
+    {
+      "variant": "tide_no_bounds",
+      "hours": 71,
+      "net_energy_err_pct": 15.199711003072425,
+      "net_cost_err_pct": 17.839471533579676,
+      "interval_energy_err_max_pct": 233.53248645229624,
+      "interval_energy_err_mean_pct": 14.421363392852793,
+      "interval_cost_err_max_pct": 233.53248645229638,
+      "reads_with_partial_coverage": 38,
+      "min_coverage": 0.0,
+      "quality_counts": {},
+      "messages_published": null
+    },
+    {
+      "variant": "latest_clean",
+      "hours": 71,
+      "net_energy_err_pct": -0.12037420432060575,
+      "net_cost_err_pct": 3.826728963518544,
+      "interval_energy_err_max_pct": 49.71416419528936,
+      "interval_energy_err_mean_pct": 15.12181885007173,
+      "interval_cost_err_max_pct": 204.13223735956097,
+      "reads_with_partial_coverage": null,
+      "min_coverage": null,
+      "quality_counts": {},
+      "messages_published": null
+    },
+    {
+      "variant": "latest",
+      "hours": 71,
+      "net_energy_err_pct": -0.1453718584209729,
+      "net_cost_err_pct": 3.661914571463165,
+      "interval_energy_err_max_pct": 54.514989049001606,
+      "interval_energy_err_mean_pct": 12.7490781056128,
+      "interval_cost_err_max_pct": 208.5112974825126,
+      "reads_with_partial_coverage": null,
+      "min_coverage": null,
+      "quality_counts": {
+        "fallback": 6,
+        "ok": 259
+      },
+      "messages_published": null
+    }
+  ]
+}

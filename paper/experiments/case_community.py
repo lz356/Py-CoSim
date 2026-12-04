@@ -96,9 +96,15 @@ def plot(df: pd.DataFrame) -> None:
     allx = np.arange(len(ex.STRATEGIES))
     for i, (coupling, c, lab) in enumerate(couplings):
         g = df[df["coupling"] == coupling].set_index("strategy").reindex(list(ex.STRATEGIES))
-        ax.bar(allx + (i - 0.5) * w, g["peak_import_kW"], w, color=c, label=lab)
+        bars = ax.bar(allx + (i - 0.5) * w, g["peak_import_kW"], w, color=c, label=lab)
+        # value of each bar and its change against the baseline of the same metering method
+        base = float(g.loc["baseline", "peak_import_kW"])
+        for b, (strategy, v) in zip(bars, g["peak_import_kW"].items()):
+            text = f"{v:.1f}" if strategy == "baseline" else f"{v:.1f}\n({100 * (v / base - 1):+.1f} %)"
+            ax.text(b.get_x() + b.get_width() / 2, v + 0.6, text.replace("-", "−"), ha="center", va="bottom",
+                    fontsize=8, linespacing=1.2)
     ax.axhline(IMPORT_LIMIT_KW, color="k", lw=0.8, ls="--", label=f"Battery import limit ({IMPORT_LIMIT_KW:.0f} kW)")
-    ax.set_ylim(100, 145)
+    ax.set_ylim(100, 154)
     ax.grid(axis="x", visible=False)
     ax.set_xticks(allx)
     ax.set_xticklabels([STRATEGY_LABELS[s] for s in ex.STRATEGIES])

@@ -314,7 +314,7 @@ class Component:
         return port
 
     def make_async(self, delay: Optional[DurationLike] = None, deadline: Optional[float] = None,
-                   on_deadline: str = "fallback") -> "Component":
+                   on_deadline: str = "fallback", blocking: bool = False) -> "Component":
         """Run this (feedthrough) component asynchronously.
 
         At each of its steps the master hands the inputs to a background thread
@@ -325,6 +325,11 @@ class Component:
         overlap. If ``deadline`` (wall-clock seconds) is given and missed, the
         previous outputs are kept and flagged ``late`` (``on_deadline="fallback"``)
         or the run stops (``"error"``).
+
+        ``blocking=True`` keeps the declared decision delay but makes the
+        master wait for each call before it continues (no overlap). It gives
+        the same results as the asynchronous run and serves as its matched
+        reference when the time saved by overlapping calls is measured.
         """
         if on_deadline not in ("fallback", "error"):
             raise ConfigurationError("on_deadline must be 'fallback' or 'error'")
@@ -334,6 +339,7 @@ class Component:
         self.decision_delay = delay
         self.deadline = deadline
         self.on_deadline = on_deadline
+        self.async_blocking = bool(blocking)
         return self
 
     def __getitem__(self, port: str) -> PortRef:

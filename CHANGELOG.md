@@ -1,5 +1,32 @@
 # Changelog
 
+## 2.1.1 — review revisions (unreleased)
+
+### Changed behaviour
+- **EnergyPlus sensors are typed from EnergyPlus's own metadata.** The adapter reads the output variable
+  dictionary of the run (`eplusout.rdd`): `Average` variables become `average`, `Sum` variables `amount` (this
+  includes durations such as `Zone Heating Setpoint Not Met Time`, which the old unit-from-name rule published as
+  averages), with the unit from the dictionary. A sensor that is not in the dictionary must be declared with a
+  kind; initialization stops otherwise. Explicit declarations always take precedence.
+  `res.meta["component_metadata"][name]["sensor_kinds"]` lists the result.
+- **HVAC-level EnergyPlus variables are accumulated over the system sub-steps** (summed or time-averaged by their
+  report type). Before, the value read at the end of a zone time step covered only the last HVAC sub-step.
+
+### New
+- `Component.make_async(..., blocking=True)`: same decision delay, but the master waits for every call — the
+  matched reference for measuring what asynchronous execution gains. A blocking call that exceeds `deadline` is
+  handled as late.
+- A component may return a list of `Message`s for one port in one step (e.g. a late reading for an earlier interval
+  next to the current one).
+
+### Fixed
+- When interval messages of an `average`/`amount` signal overlap (a value re-published for the same interval, e.g.
+  a corrected or late reading), the latest publication now supersedes the earlier one. Before, the first
+  publication was kept and the correction was ignored.
+- A window read of an `average`/`amount` signal as of an earlier message (`upto`, used for asynchronous
+  components) returned no value when a later, not yet visible message started exactly at the window start;
+  it now holds the last interval published by then. Live reads were not affected.
+
 ## 2.1.0 — TIDE (unreleased)
 
 The data hub was redesigned as **TIDE** (Time-aware Interval Data Exchange; it replaces the data bus of 2.0 and

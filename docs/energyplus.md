@@ -84,14 +84,25 @@ sensors={
 * A plain string means key `"Environment"`: `"T_out": "Site Outdoor Air Drybulb Temperature"`.
 * A dict also works: `{"variable": "Zone Mean Air Temperature", "key": "Core_ZN"}`.
 * You do **not** need `Output:Variable` objects in the model; Py-CoSim requests the variables.
-* Units are guessed from the name for plots (`Temperature` → C, `Rate`/`Power` → W, …).
-* Every sensor is published as `kind="average"` with `interval="past"` (`"amount"` if its
-  unit is J): EnergyPlus reports time-step values as means (or sums) over the time step that
-  just ended. Give a different [kind](tide.md#the-five-kinds-what-a-time-stamp-means) as a
-  third element, `("Zone Mean Air Temperature", "Core_ZN", "instant")`, or as
-  `{"variable": ..., "key": ..., "kind": "instant"}`. This matters for aligned reads and
-  [sub-steps](#internal-sub-steps-timestep-and-step_size); `latest` readers get the same
-  value either way.
+* **Time meaning from EnergyPlus's own metadata.** When the handles are resolved, Py-CoSim
+  reads the output variable dictionary EnergyPlus writes for the run (`eplusout.rdd`), in
+  which every variable is marked `Average` or `Sum`, `Zone` or `HVAC`, with its unit. An
+  averaged variable is published as `kind="average"`, a summed one (energies, but also
+  durations such as `Zone Cooling Setpoint Not Met Time` in hours) as `kind="amount"`, both
+  with `interval="past"`: EnergyPlus reports time-step values as means or sums over the time
+  step that just ended. The unit is taken from the dictionary as well.
+  `res.meta["component_metadata"][name]["sensor_kinds"]` shows what each sensor became.
+* **HVAC variables** are accumulated over EnergyPlus's variable system sub-steps (summed or
+  time-averaged according to the dictionary), because the value read at the end of a zone
+  time step covers only the last sub-step.
+* **Explicit declaration** always wins: give the
+  [kind](tide.md#the-five-kinds-what-a-time-stamp-means) as a third element,
+  `("Zone Mean Air Temperature", "Core_ZN", "instant")`, or as
+  `{"variable": ..., "key": ..., "kind": "instant"}`. A sensor that is missing from the
+  dictionary (for example an EMS variable) must be declared this way; otherwise
+  initialization stops with a `ConfigurationError` instead of guessing. The kind matters for
+  aligned reads and [sub-steps](#internal-sub-steps-timestep-and-step_size); `latest` readers
+  get the same value either way.
 
 ### Meters
 
@@ -229,9 +240,9 @@ office = pc.EnergyPlusComponent(
 ```
 
 EnergyPlus then runs fifteen 1-minute steps between two exchanges. Actuator values are held
-over all of them, and each output is aggregated by its kind: `average` values (sensors, W/kW
-meters) are averaged, `amount` values (J/kWh meters) summed, anything else reports its last
-value. `res.meta["component_metadata"]["office"]["exchange_every_timesteps"]` shows the ratio
+over all of them, and each output is aggregated by its kind: `average` values (averaged
+variables, W/kW meters) are averaged, `amount` values (summed variables, J/kWh meters) summed,
+anything else reports its last value. `res.meta["component_metadata"]["office"]["exchange_every_timesteps"]` shows the ratio
 (15 here). Rules: the exchange step must be a whole multiple of `3600 / timestep` seconds, and
 a multiple of the master step.
 

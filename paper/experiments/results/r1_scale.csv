@@ -1,0 +1,7 @@
+test,n_buildings,wall_s,peak_memory_gb,worker_processes,steps,s_per_building_week,skipped,reason,n_components,wall_s_median,wall_s_min,wall_s_max,us_per_component_step,memory_increase_gb
+S2_district,16.0,14.325897099915892,4.183523328,48.0,672.0,0.8953685687447432,,,,,,,,
+S2_district,24.0,,,,,,True,"needs about 8.7 GB, 3.6 GB free",,,,,,
+S2_district,32.0,,,,,,True,"needs about 11.1 GB, 3.6 GB free",,,,,,
+S3_hub,,,,,,,,,11.0,0.03803610010072589,0.03740500006824732,0.076595300110057,5.522081896156488,5.734400000000084e-05
+S3_hub,,,,,,,,,101.0,0.3288112999871373,0.32498489995487034,0.3365211000200361,4.880823239329315,0.010551296000000002
+S3_hub,,,,,,,,,1001.0,7.2850125001277775,6.56845619995147,8.890283199958503,10.838082890181886,0.111456256
